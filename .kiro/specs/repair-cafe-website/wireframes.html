@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repair Café Wireframes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .wireframe-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .view-toggle {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .view-toggle button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: 2px solid #2c5f2d;
+            background: white;
+            color: #2c5f2d;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .view-toggle button.active {
+            background: #2c5f2d;
+            color: white;
+        }
+
+        .wireframe {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            overflow: hidden;
+            transition: max-width 0.3s;
+        }
+
+        .wireframe.desktop {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .wireframe.mobile {
+            max-width: 375px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-label {
+            background: #2c5f2d;
+            color: white;
+            padding: 10px 20px;
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 2px solid #e0e0e0;
+            background: #fafafa;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c5f2d;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: #666;
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px dashed #ccc;
+            border-radius: 4px;
+        }
+
+        .mobile .nav-links {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 24px;
+        }
+
+        .mobile .hamburger {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, #97bc62 0%, #2c5f2d 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .mobile .hero {
+            height: 400px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="20" opacity="0.1" fill="white">🏛️ 🌳 🏘️</text></svg>');
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            border: 2px dashed rgba(255,255,255,0.5);
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mobile .hero h2 {
+            font-size: 32px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .mobile .hero p {
+            font-size: 16px;
+        }
+
+        .hero p {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            position: relative;
+            z-index: 1;
+            padding: 15px 40px;
+            background: white;
+            color: #2c5f2d;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* About Section */
+        .about {
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .mobile .about {
+            grid-template-columns: 1fr;
+            padding: 40px 20px;
+        }
+
+        .about h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #2c5f2d;
+            grid-column: 1 / -1;
+            text-align: center;
+        }
+
+        .about-text {
+            border: 2px dashed #ccc;
+            padding: 20px;
+            border-radius: 8px;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .repair-items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .repair-item {
+            border: 2px solid #e0e0e0;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            background: #fafafa;
+        }
+
+        .repair-item-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        /* Info Section */
+        .info {
+            padding: 60px 40px;
+            background: #fafafa;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .mobile .info {
+            grid-template-columns: 1fr;
+            padding: 40px 20px;
+        }
+
+        .info h3 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #2c5f2d;
+            grid-column: 1 / -1;
+            text-align: center;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+        }
+
+        .info-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .info-card h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #2c5f2d;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.6;
+            border: 1px dashed #ddd;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        /* Instagram Section */
+        .instagram {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .mobile .instagram {
+            padding: 40px 20px;
+        }
+
+        .instagram h3 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #2c5f2d;
+        }
+
+        .instagram-embed {
+            max-width: 600px;
+            height: 400px;
+            margin: 0 auto;
+            border: 3px dashed #ccc;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fafafa;
+            color: #999;
+            font-size: 18px;
+        }
+
+        .mobile .instagram-embed {
+            height: 300px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 40px;
+            background: #333;
+            color: white;
+            text-align: center;
+        }
+
+        .mobile .footer {
+            padding: 30px 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            border: 1px dashed rgba(255,255,255,0.3);
+            padding: 20px;
+        }
+
+        .mobile .footer-content {
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer p {
+            opacity: 0.7;
+        }
+
+        .annotations {
+            background: #fff3cd;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+            border-radius: 4px;
+        }
+
+        .annotations h4 {
+            margin-bottom: 10px;
+            color: #856404;
+        }
+
+        .annotations ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        /* Etten-Leur Badge */
+        .etten-leur-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            z-index: 1000;
+            border: 2px solid #e0e0e0;
+        }
+
+        .etten-leur-badge .badge-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #E30613 0%, #7DBDC8 100%);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .etten-leur-badge .badge-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.3;
+        }
+
+        .etten-leur-badge .badge-label {
+            font-size: 10px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .etten-leur-badge .badge-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .mobile .etten-leur-badge {
+            bottom: 10px;
+            right: 10px;
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .mobile .etten-leur-badge .badge-icon {
+            width: 24px;
+            height: 24px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wireframe-container">
+        <h1>Repair Café Website Wireframes</h1>
+        
+        <div class="view-toggle">
+            <button class="active" onclick="switchView('desktop')">Desktop View</button>
+            <button onclick="switchView('mobile')">Mobile View</button>
+        </div>
+
+        <div class="annotations">
+            <h4>📝 Design Notes:</h4>
+            <ul>
+                <li><strong>Color Strategy:</strong> Keep green sustainability theme throughout</li>
+                <li><strong>Etten-Leur Accent:</strong> Small badge in corner with municipal colors (subtle connection)</li>
+                <li><strong>Green Usage:</strong> Primary brand color, headings, navigation, buttons</li>
+                <li>Dashed borders indicate placeholder content areas</li>
+                <li>Green gradient hero represents background with Etten-Leur imagery</li>
+                <li>Toggle between desktop and mobile views to see responsive behavior</li>
+                <li>All text will be in Dutch in the final implementation</li>
+                <li><strong>Badge:</strong> Fixed position badge shows Etten-Leur connection without overwhelming design</li>
+            </ul>
+        </div>
+
+        <div id="wireframe" class="wireframe desktop">
+            <!-- Navigation -->
+            <div class="section-label">Navigation</div>
+            <div class="nav">
+                <div class="logo">Repair Café Etten-Leur</div>
+                <div class="hamburger">☰</div>
+                <div class="nav-links">
+                    <a href="#" class="nav-link">Home</a>
+                    <a href="#" class="nav-link">Over Ons</a>
+                    <a href="#" class="nav-link">Info</a>
+                    <a href="#" class="nav-link">Instagram</a>
+                </div>
+            </div>
+
+            <!-- Hero Section -->
+            <div class="section-label">Hero Section</div>
+            <div class="hero">
+                <h2>Welkom bij Repair Café Etten-Leur</h2>
+                <p>Samen repareren, leren en duurzaam leven in Etten-Leur</p>
+                <button class="cta-button">Bezoek Ons</button>
+            </div>
+
+            <!-- About Section -->
+            <div class="section-label">About Section</div>
+            <div class="about">
+                <h3>Over Ons</h3>
+                <div class="about-text">
+                    <p><strong>Wat is Repair Café Etten-Leur?</strong></p>
+                    <p>Repair Café Etten-Leur is een gratis toegankelijke ontmoetingsplek in het hart van Etten-Leur waar mensen samen kapotte spullen repareren. Vrijwillige reparateurs uit onze lokale gemeenschap helpen bezoekers met het maken van kleding, elektrische apparaten, computers, speelgoed en meer. Meubelreparatie is beschikbaar op aanvraag.</p>
+                    <br>
+                    <p><strong>Waarom Repair Café Etten-Leur?</strong></p>
+                    <p>• Duurzaamheid - minder afval in Etten-Leur<br>• Gemeenschap - lokale mensen ontmoeten<br>• Kennis delen - samen leren repareren</p>
+                </div>
+                <div class="repair-items">
+                    <div class="repair-item">
+                        <div class="repair-item-icon">🔌</div>
+                        <strong>Elektronica</strong>
+                    </div>
+                    <div class="repair-item">
+                        <div class="repair-item-icon">👕</div>
+                        <strong>Kleding</strong>
+                    </div>
+                    <div class="repair-item">
+                        <div class="repair-item-icon">💻</div>
+                        <strong>Computers</strong>
+                    </div>
+                    <div class="repair-item">
+                        <div class="repair-item-icon">🪑</div>
+                        <strong>Meubels*</strong>
+                        <div style="font-size: 12px; color: #666; margin-top: 5px;">*op aanvraag</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Section -->
+            <div class="section-label">Practical Information</div>
+            <div class="info">
+                <h3>Praktische Informatie</h3>
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <h4>Locatie</h4>
+                    <p>Voorbeeldstraat 123<br>4870 AB Etten-Leur<br>Nederland</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🕐</div>
+                    <h4>Openingstijden</h4>
+                    <p><strong>Woensdag:</strong><br>10:00 - 12:00 uur<br><br><strong>Laatste zaterdag:</strong><br>12:00 - 16:00 uur<br><small>(december: voorlaatste zaterdag)</small></p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">✉️</div>
+                    <h4>Contact</h4>
+                    <p>info@repaircafe.nl<br><br>06-12345678</p>
+                </div>
+            </div>
+
+            <!-- Instagram Section -->
+            <div class="section-label">Instagram Feed</div>
+            <div class="instagram">
+                <h3>Volg Ons Op Instagram</h3>
+                <div class="instagram-embed">
+                    📸 Instagram Feed Embed<br>
+                    @repaircafeettenleur
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="section-label">Footer</div>
+            <div class="footer">
+                <div class="footer-content">
+                    <div>© 2024 Repair Café Etten-Leur</div>
+                    <div>Instagram | Facebook | Email</div>
+                    <div>Privacy | Contact</div>
+                </div>
+                <p>Samen maken we Etten-Leur duurzamer</p>
+            </div>
+
+            <!-- Etten-Leur Badge (Subtle Accent) -->
+            <div class="etten-leur-badge">
+                <div class="badge-icon">EL</div>
+                <div class="badge-text">
+                    <div class="badge-label">Onderdeel van</div>
+                    <div class="badge-name">Gemeente Etten-Leur</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchView(view) {
+            const wireframe = document.getElementById('wireframe');
+            const buttons = document.querySelectorAll('.view-toggle button');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            wireframe.className = 'wireframe ' + view;
+        }
+    </script>
+</body>
+</html>
