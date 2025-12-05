@@ -91,9 +91,13 @@ function setupSmoothScroll() {
     scrollIndicator.addEventListener('click', () => {
       const aboutSection = document.getElementById('over-ons');
       if (aboutSection) {
-        aboutSection.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
+        // Get the navigation height to offset the scroll
+        const navHeight = document.querySelector('.navigation')?.offsetHeight || 70;
+        const targetPosition = aboutSection.offsetTop - navHeight;
+        
+        window.scrollTo({
+          top: targetPosition,
+          behavior: 'smooth'
         });
       }
     });
