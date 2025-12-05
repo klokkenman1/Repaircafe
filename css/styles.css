@@ -396,6 +396,24 @@ address {
   color: var(--color-background);
   animation: bounce 2s infinite;
   opacity: 0.8;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity var(--transition-speed) var(--transition-ease);
+}
+
+.scroll-indicator:hover {
+  opacity: 1;
+}
+
+.scroll-indicator:active {
+  transform: translateX(-50%);
+}
+
+.scroll-indicator:focus {
+  outline: 2px solid var(--color-background);
+  outline-offset: 4px;
 }
 
 /* ===========================

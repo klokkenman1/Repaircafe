@@ -77,8 +77,7 @@
     <line x1="1280" y1="900" x2="1430" y2="880"/>
   </g>
   
-  <!-- Text overlay area (kept clear for actual text content) -->
-  <rect x="0" y="380" width="1920" height="320" fill="rgba(0,0,0,0.15)"/>
+
   
   <!-- Etten-Leur Skyline Silhouette -->
   <g id="etten-leur-skyline" opacity="0.12" fill="#ffffff">

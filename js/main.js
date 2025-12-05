@@ -84,6 +84,20 @@ function setupSmoothScroll() {
       }
     });
   });
+  
+  // Setup scroll indicator click handler
+  const scrollIndicator = document.querySelector('.scroll-indicator');
+  if (scrollIndicator) {
+    scrollIndicator.addEventListener('click', () => {
+      const aboutSection = document.getElementById('over-ons');
+      if (aboutSection) {
+        aboutSection.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  }
 }
 
 // Performance optimizations - Lazy loading for images

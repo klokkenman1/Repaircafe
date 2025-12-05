@@ -37,9 +37,9 @@
       <p class="hero-tagline">Samen repareren, leren en duurzaam leven in Etten-Leur</p>
       <a href="#info" class="cta-button" aria-label="Ga naar praktische informatie">Bezoek Ons</a>
     </div>
-    <div class="scroll-indicator" aria-hidden="true">
+    <button class="scroll-indicator" aria-label="Scroll naar beneden">
       <span>↓</span>
-    </div>
+    </button>
   </section>
 
   <!-- About Section -->
@@ -122,10 +122,15 @@
           </div>
           <h3>Locatie</h3>
           <address>
-            'Het Groene Hoekske'<br>
-            Bisschopsmolenstraat 10<br>
-            4870 Etten-Leur<br>
-            <small>(tegenover de HEMA)</small>
+            <a href="https://www.google.com/maps/search/?api=1&query=Bisschopsmolenstraat+10,+4870+Etten-Leur" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               aria-label="Bekijk locatie op Google Maps">
+              'Het Groene Hoekske'<br>
+              Bisschopsmolenstraat 10<br>
+              4870 Etten-Leur<br>
+              <small>(tegenover de HEMA)</small>
+            </a>
           </address>
         </article>
 
@@ -152,11 +157,6 @@
             <p>
               <a href="mailto:info@repaircafe-ettenleur.nl" aria-label="Stuur een email">
                 info@repaircafeetten-leur.nl
-              </a>
-            </p>
-            <p>
-              <a href="tel:+31612345678" aria-label="Bel ons">
-                06-12345678
               </a>
             </p>
           </div>
@@ -209,13 +209,18 @@
   </footer>
 
   <!-- Etten-Leur Municipality Badge -->
-  <div class="etten-leur-badge" role="complementary" aria-label="In samenwerking met Gemeente Etten-Leur">
+  <a href="https://www.etten-leur.nl" 
+     target="_blank" 
+     rel="noopener noreferrer"
+     class="etten-leur-badge" 
+     role="complementary" 
+     aria-label="In samenwerking met Gemeente Etten-Leur - Bezoek website">
     <img src="assets/images/logo.svg" alt="Gemeente Etten-Leur logo" class="badge-logo" aria-hidden="true">
     <div class="badge-text">
       <div class="badge-label">In samenwerking met</div>
       <div class="badge-name">Gemeente Etten-Leur</div>
     </div>
-  </div>
+  </a>
 
   <script src="js/main.js" defer></script>
 </body>
