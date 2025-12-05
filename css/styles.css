@@ -695,6 +695,12 @@ address {
   background-color: var(--color-background-light);
   border-radius: var(--radius-md);
   padding: var(--spacing-xl);
+  overflow: hidden;
+}
+
+.instagram-embed > * {
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 
 .instagram-fallback {
@@ -748,7 +754,15 @@ address {
 
 /* Instagram embed blockquote styling */
 .instagram-media {
+  margin: 1px auto !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.instagram-embed blockquote {
   margin: 0 auto !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 
 /* Instagram Widget Styles */
@@ -1090,6 +1104,49 @@ button:focus {
   /* Practical Info */
   .info-cards {
     grid-template-columns: 1fr;
+  }
+  
+  /* Instagram Section */
+  .instagram-embed-container {
+    padding: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+  
+  .instagram-embed {
+    padding: var(--spacing-sm);
+    width: 100%;
+    margin: 0;
+  }
+  
+  .instagram-embed > * {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  
+  .instagram-media {
+    margin: 1px auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 100% !important;
+    width: calc(100% - 2px) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  
+  .instagram-embed blockquote {
+    margin: 0 auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  
+  .instagram-embed iframe {
+    margin: 0 auto !important;
+    display: block !important;
   }
   
   /* Footer */
